@@ -65,7 +65,6 @@ nav{gap:11px}
 .item a{font-size:14px;min-height:69px;gap:16px;padding:12px var(--pad)}
 .item a svg:first-child{padding:9px}
 .help b{font-size:12px}
-#share{font-size:13px;margin:13px auto 0}
 footer{font-size:12px;margin-top:9px;color:#e3ede8}
 .tip{font-size:13px}
 @media(max-width:360px){main{padding-inline:12px}.item a{font-size:13px;gap:13px}p{font-size:12px}}
@@ -90,8 +89,6 @@ img{filter:url(#contraste) drop-shadow(0 2px 10px #000)}
 <h1>Como podemos ajudar?</h1>
 <p>Escolha o setor para conversar pelo WhatsApp.</p>
 <nav aria-label="Contatos pelo WhatsApp"></nav>
-<button type="button" id="share"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Compartilhar página</button>
-<div role="status"></div>
 <footer>Protegemos o que mais importa para você.</footer>
 </main>
 <script src="contatos.js"></script>
@@ -148,13 +145,6 @@ for(const [title,number,msg,type] of contatos){
  a.innerHTML=icon(icons[type])+'<span></span>'+icon('M5 19 19 5M6 5h13v13');
  a.querySelector('span').textContent=title;
  montar(a,title,type)
-}
-document.querySelector('#share').onclick=async()=>{
- const status=document.querySelector('[role=status]');
- if(location.protocol==='file:'){status.textContent='Compartilhamento disponível após a publicação.';return}
- try{if(navigator.share)return await navigator.share({title:document.title,url:location.href});
- await navigator.clipboard.writeText(location.href);status.textContent='Link copiado!'}
- catch(e){if(e.name!=='AbortError')prompt('Copie o link da página',location.href)}
 }
 </script>
 </body></html>
