@@ -27,21 +27,64 @@ button svg{width:17px}
 :focus-visible{outline:3px solid #bdff57;outline-offset:4px}
 footer{font-size:13px;color:#b8d7c6;margin-top:16px}
 @media(max-width:400px),(max-height:730px){main{padding:18px 0}a{padding:11px;gap:10px;font-size:15px}img{width:178px}h1{margin-top:14px}p{margin-bottom:18px}footer{margin-top:6px}}
+
+
+
+body{font-family:system-ui,sans-serif}
+.item{position:relative;--pad:16px;--size:46px}
+.item a{height:100%;padding:14px var(--pad);gap:19px;font-size:15px;border-radius:17px;line-height:1.28}
+.item a:hover{transform:none}
+.item a svg:first-child{width:var(--size);height:var(--size)}
+.help{position:absolute;top:0;left:calc(var(--pad) + var(--size) - 22px);width:39px;height:39px;justify-content:center;margin:0;padding:0;z-index:1;border-radius:50%}
+.help b{display:grid;place-items:center;width:22px;height:22px;background:#11533d;color:white;border:2px solid white;border-radius:50%;font:700 13px Arial}
+.help:hover b,.help[aria-expanded=true] b,.help:focus-visible b{color:#102d23;background:#cef477}
+.tip{position:absolute;z-index:5;left:5px;bottom:calc(100% - 3px);width:min(305px,96%);background:#092e25;color:#fff;padding:13px 16px;border:1px solid #719b82;border-radius:14px;box-shadow:0 8px 25px #00191255;text-align:left;font-size:14px;line-height:1.45}
+.tip strong{display:block;color:#cef477;margin-bottom:3px}
+.tip:after{content:"";position:absolute;bottom:-6px;left:calc(var(--pad) + var(--size) - 14px);width:10px;height:10px;transform:rotate(45deg);background:#092e25;border:solid #719b82;border-width:0 1px 1px 0}
+.tip.below{bottom:auto;top:42px}
+.tip.below:after{top:-6px;transform:rotate(225deg)}
+body[data-layout="destaque"] .item:first-child a{background:#cef477;color:#103825}
+body[data-layout="destaque"] .item:first-child svg:first-child{background:#143e30;color:#efffe8}
+body[data-layout="grade"] nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-layout="grade"] .item a{flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:14px var(--pad);min-height:132px}
+body[data-layout="grade"] a svg:last-child{position:absolute;right:14px;top:18px}
+body[data-layout="grade"] .tip{width:min(285px,88vw)}
+body[data-layout="grade"] .item:nth-child(even) .tip{left:auto;right:0}
+body[data-layout="grade"] .item:nth-child(even) .tip:after{left:auto;right:calc(min(230px,46vw) - var(--size) - var(--pad) - 9px)}
+@media(max-width:400px),(max-height:730px){.item{--pad:11px;--size:42px}.item a{padding-block:12px;gap:15px;font-size:14px}}
+@media(max-width:355px){body[data-layout="grade"] .item a{font-size:12px}}
+
+body{display:block;background:#041410;min-height:100svh;--lime:#c1ed63}
+main{width:100%;max-width:510px;min-height:100svh;padding:0 19px 24px;margin:auto;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:#06271e;box-shadow:0 0 65px #0006}
+main:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+img{width:168px;margin:32px auto 0}
+h1{font-size:clamp(21px,6.3vw,28px);letter-spacing:-.8px;margin:24px 0 6px;line-height:1.2}
+p{font-size:13px;margin:0 0 21px;color:#dfebe6;line-height:1.5}
+nav{gap:11px}
+.item{--pad:13px;--size:41px}
+.item a{font-size:14px;min-height:69px;gap:16px;padding:12px var(--pad)}
+.item a svg:first-child{padding:9px}
+.help b{font-size:12px}
+#share{font-size:13px;margin:13px auto 0}
+footer{font-size:12px;margin-top:9px;color:#e3ede8}
+.tip{font-size:13px}
+@media(max-width:360px){main{padding-inline:12px}.item a{font-size:13px;gap:13px}p{font-size:12px}}
+
+main{background:#041612;min-height:max(100svh,660px)}
+main:before{background:linear-gradient(180deg,#011c1766,#011c17b3 39%,#00181380 72%,#00140fce),url(wallpaper.webp) right center/auto 100% no-repeat}
+.item a{background:#0c2b23aa;color:white;border:1px solid #dcffed4a;backdrop-filter:blur(9px);border-radius:19px}
+.item a svg:first-child{color:var(--lime);background:#b9f57620;border-radius:50%}
+.item a:hover{background:#164736ec;border-color:var(--lime)}
+.help b{background:var(--lime);color:#163b25;border-color:#173626}
+img{filter:url(#contraste) drop-shadow(0 2px 10px #000)}
 </style>
-<svg aria-hidden="true" class="defs"><defs>
+<body data-layout="lista"><svg aria-hidden="true" class="defs"><defs>
 <filter id="contraste" color-interpolation-filters="sRGB">
 <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -8 8 0 1.32" result="branco"/>
 <feComponentTransfer in="SourceGraphic" result="cor"><feFuncR type="linear" slope="1.16"/><feFuncG type="linear" slope="1.3"/><feFuncB type="linear" slope="1.24"/></feComponentTransfer>
 <feComposite in="branco" in2="cor" operator="atop"/>
 </filter></defs></svg>
-<svg class="signal" viewBox="0 0 500 425" aria-hidden="true" stroke-linecap="butt" stroke-width="20">
-<g stroke="#c3df39" opacity=".105">
-<path d="M18 138 Q250 -102 482 138 M85 208 Q250 36 415 208 M151 278 Q250 174 349 278"/>
-</g>
-<g stroke="#65ce86" opacity=".085">
-<path d="M40 161 Q250 -57 460 161 M62 184 Q250 -10 438 184 M107 231 Q250 82 393 231 M129 254 Q250 128 371 254 M173 301 Q250 220 327 301"/>
-<circle cx="250" cy="338" r="55"/>
-</g></svg>
+
 <main>
 <img src="logo.webp" alt="RODOSAT Monitoramento">
 <h1>Como podemos ajudar?</h1>
@@ -49,10 +92,49 @@ footer{font-size:13px;color:#b8d7c6;margin-top:16px}
 <nav aria-label="Contatos pelo WhatsApp"></nav>
 <button type="button" id="share"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Compartilhar página</button>
 <div role="status"></div>
-<footer>Sua segurança é nossa responsabilidade!</footer>
+<footer>Protegemos o que mais importa para você.</footer>
 </main>
 <script src="contatos.js"></script>
 <script>
+
+const descricoes={
+headset:'Disparos de alarme, ocorrências e suporte técnico. Para informar falhas, abrir uma ordem de serviço ou solicitar manutenção e visitas técnicas, informe seu nome.',
+phone:'Instalação, configuração, acesso e dúvidas sobre os aplicativos de segurança.',
+bag:'Novos equipamentos, ampliação do sistema, propostas e serviços.',
+wallet:'Boletos, pagamentos, vencimentos e demais assuntos financeiros.'
+};
+let atual=null, fixo=false, espera;
+function fechar(){
+ clearTimeout(espera);
+ if(atual){atual.tip.hidden=true;atual.btn.setAttribute('aria-expanded','false')}
+ atual=null;fixo=false
+}
+function abrir(par,pin){
+ fechar();atual=par;fixo=pin;
+ par.btn.setAttribute('aria-expanded','true');
+ par.tip.hidden=false;par.tip.classList.remove('below');
+ if(par.tip.getBoundingClientRect().top<6)par.tip.classList.add('below')
+}
+function montar(a,title,type){
+ const item=document.createElement('div'),btn=document.createElement('button'),tip=document.createElement('div');
+ item.className='item';btn.type='button';btn.className='help';btn.innerHTML='<b>?</b>';
+ btn.setAttribute('aria-label','O que faz este setor? '+title);
+ btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','ajuda-'+type);
+ tip.id='ajuda-'+type;tip.className='tip';tip.hidden=true;tip.setAttribute('role','note');
+ const titulo=document.createElement('strong');titulo.textContent=title;tip.append(titulo,descricoes[type]);
+ btn.setAttribute('aria-describedby',tip.id);
+ const par={btn,tip};
+ btn.onpointerenter=e=>{if(e.pointerType==='mouse'&&!fixo)abrir(par,false)};
+ btn.onfocus=()=>{if(btn.matches(':focus-visible'))abrir(par,false)};
+ btn.onclick=()=>{if(atual===par&&fixo)fechar();else abrir(par,true)};
+ btn.onblur=()=>{if(atual===par)fechar()};
+ btn.onpointerleave=tip.onpointerleave=()=>{if(atual===par&&!fixo)espera=setTimeout(fechar,180)};
+ tip.onpointerenter=()=>clearTimeout(espera);
+ item.append(a,btn,tip);document.querySelector('nav').append(item)
+}
+document.addEventListener('pointerdown',e=>{if(atual&&!atual.btn.contains(e.target)&&!atual.tip.contains(e.target))fechar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
+window.addEventListener('resize',fechar);
 const icons={
 headset:'M3 15v-3a9 9 0 0 1 18 0v6q0 3-4 3h-5M3 12h4v6H4q-1 0-1-1zM21 12h-4v6h4',
 phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 5h4M11 19h2',
@@ -65,7 +147,7 @@ for(const [title,number,msg,type] of contatos){
  a.target='_blank';a.rel='noopener noreferrer';
  a.innerHTML=icon(icons[type])+'<span></span>'+icon('M5 19 19 5M6 5h13v13');
  a.querySelector('span').textContent=title;
- document.querySelector('nav').append(a)
+ montar(a,title,type)
 }
 document.querySelector('#share').onclick=async()=>{
  const status=document.querySelector('[role=status]');
@@ -75,4 +157,4 @@ document.querySelector('#share').onclick=async()=>{
  catch(e){if(e.name!=='AbortError')prompt('Copie o link da página',location.href)}
 }
 </script>
-</html>
+</body></html>
