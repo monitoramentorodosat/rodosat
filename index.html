@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#062e25">
+<title>Fale com a RODOSAT | Monitoramento</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#155a40,transparent 70%),#042820;color:white;font:16px Arial,sans-serif;text-align:center}
+body{overflow-x:hidden;overflow-x:clip;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 18%,#0c4736,transparent 65%),#03251e}
+.signal{stroke-width:20;stroke-linecap:butt;position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(132vw,870px);height:auto;z-index:-1;pointer-events:none}
+main{isolation:isolate}
+.defs{position:absolute;width:0;height:0}
+main{position:relative;width:min(460px,92vw);padding:32px 0}
+img{display:block;margin:auto;width:202px;filter:url(#contraste) drop-shadow(0 3px 8px #002a20)}
+h1{font-size:clamp(25px,6vw,32px);letter-spacing:-1px;margin:24px 0 7px}
+p{margin:0 0 26px;color:#d1e6d9;font-size:15px}
+nav{display:grid;gap:12px}
+a,button{display:flex;align-items:center;gap:14px;font:inherit;cursor:pointer}
+a{background:#fcfffc;color:#09392b;padding:14px 18px;border-radius:18px;text-decoration:none;text-align:left;font-weight:600;transition:.18s;box-shadow:0 5px 16px #00231826}
+a:hover{transform:translateY(-2px);background:#ecffdc}
+svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a svg:first-child{background:#e5f6d7;color:#176436;border-radius:14px;width:46px;height:46px;padding:10px}
+a svg:last-child{margin-left:auto;width:18px}
+button{background:transparent;color:#e5f9e8;border:0;padding:12px;margin:18px auto 0;font-size:14px;gap:8px}
+button svg{width:17px}
+:focus-visible{outline:3px solid #bdff57;outline-offset:4px}
+footer{font-size:13px;color:#b8d7c6;margin-top:16px}
+@media(max-width:400px),(max-height:730px){main{padding:18px 0}a{padding:11px;gap:10px;font-size:15px}img{width:178px}h1{margin-top:14px}p{margin-bottom:18px}footer{margin-top:6px}}
+</style>
+<svg aria-hidden="true" class="defs"><defs>
+<filter id="contraste" color-interpolation-filters="sRGB">
+<feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -8 8 0 1.32" result="branco"/>
+<feComponentTransfer in="SourceGraphic" result="cor"><feFuncR type="linear" slope="1.16"/><feFuncG type="linear" slope="1.3"/><feFuncB type="linear" slope="1.24"/></feComponentTransfer>
+<feComposite in="branco" in2="cor" operator="atop"/>
+</filter></defs></svg>
+<svg class="signal" viewBox="0 0 500 425" aria-hidden="true" stroke-linecap="butt" stroke-width="20">
+<g stroke="#c3df39" opacity=".105">
+<path d="M18 138 Q250 -102 482 138 M85 208 Q250 36 415 208 M151 278 Q250 174 349 278"/>
+</g>
+<g stroke="#65ce86" opacity=".085">
+<path d="M40 161 Q250 -57 460 161 M62 184 Q250 -10 438 184 M107 231 Q250 82 393 231 M129 254 Q250 128 371 254 M173 301 Q250 220 327 301"/>
+<circle cx="250" cy="338" r="55"/>
+</g></svg>
+<main>
+<img src="logo.webp" alt="RODOSAT Monitoramento">
+<h1>Como podemos ajudar?</h1>
+<p>Escolha o setor para conversar pelo WhatsApp.</p>
+<nav aria-label="Contatos pelo WhatsApp"></nav>
+<button type="button" id="share"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Compartilhar página</button>
+<div role="status"></div>
+<footer>Sua segurança é nossa responsabilidade!</footer>
+</main>
+<script src="contatos.js"></script>
+<script>
+const icons={
+headset:'M3 15v-3a9 9 0 0 1 18 0v6q0 3-4 3h-5M3 12h4v6H4q-1 0-1-1zM21 12h-4v6h4',
+phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 5h4M11 19h2',
+bag:'M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4',
+wallet:'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15v-4M20 8v4M21 12h-5a2 2 0 0 0 0 4h5z'};
+function icon(d){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'}
+for(const [title,number,msg,type] of contatos){
+ const a=document.createElement('a');
+ a.href='https://wa.me/'+number+(msg?'?text='+encodeURIComponent(msg):'');
+ a.target='_blank';a.rel='noopener noreferrer';
+ a.innerHTML=icon(icons[type])+'<span></span>'+icon('M5 19 19 5M6 5h13v13');
+ a.querySelector('span').textContent=title;
+ document.querySelector('nav').append(a)
+}
+document.querySelector('#share').onclick=async()=>{
+ const status=document.querySelector('[role=status]');
+ if(location.protocol==='file:'){status.textContent='Compartilhamento disponível após a publicação.';return}
+ try{if(navigator.share)return await navigator.share({title:document.title,url:location.href});
+ await navigator.clipboard.writeText(location.href);status.textContent='Link copiado!'}
+ catch(e){if(e.name!=='AbortError')prompt('Copie o link da página',location.href)}
+}
+</script>
+</html>
